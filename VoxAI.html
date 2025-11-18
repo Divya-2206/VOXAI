@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Voice AI Platform</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at 20% 20%, #0e1a50, #050c28 70%);
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+   /* ---------- HERO SECTION ---------- */
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 8%;
+  min-height: 75vh;
+  gap: 40px;
+}
+
+.hero-left {
+  max-width: 520px;
+  flex: 1;
+}
+
+.hero-left .tag {
+  background: rgba(30, 91, 255, 0.1);
+  border: 1px solid rgba(74, 176, 255, 0.4);
+  color: #b9d6ff;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 10px rgba(74, 176, 255, 0.2);
+  margin-bottom: 25px;
+}
+
+
+.hero-left h1 {
+  font-size: 3.5rem;
+  line-height: 0.9;
+  font-weight: 400;
+  background: linear-gradient(90deg, #ffffff, #9cd7ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-left p {
+  margin-top: 1.2rem;
+  font-size: 1rem;
+  color: #c9d4e7;
+  line-height: 1.6;
+}
+
+.buttons {
+  margin-top: 1.6rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.buttons a {
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 12px 26px;
+  transition: 0.3s;
+  font-size: 0.9rem;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #155DFC);
+  color: #fff;
+  box-shadow: 0 0 15px rgba(66, 183, 255, 0.4);
+}
+
+.btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #d0d8f0;
+}
+
+.btn-primary:hover { opacity: 0.9; }
+.btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: 2rem;
+}
+
+.stat-item strong {
+  display: block;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.stat-item span {
+  font-size: 0.85rem;
+  color: #a0aec6;
+}
+
+.hero-right {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+/* ---------- MIC CARD ---------- */
+.mic-wrapper {
+  position: relative;
+  width: 440px;
+  height: 230px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.mic-wrapper::before {
+  content: '';
+  position: absolute;
+  width: 480px;
+  height: 260px;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #1e5bff, #00c4a2);
+  opacity: 0.25;
+  filter: blur(25px);
+  z-index: 1;
+}
+
+.mic-card {
+  background: linear-gradient(135deg, #2b67ff, #00c4a2);
+  width: 420px;
+  height: 200px;
+  border-radius: 20px;
+  box-shadow: 0 0 40px rgba(0, 204, 255, 0.3);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.mic-card::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.mic-icon img {
+  width: 70px;
+  height: 70px;
+  z-index: 3;
+  position: relative;
+}
+
+.mic-dots {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  z-index: 3;
+}
+
+.mic-dots span {
+  width: 8px;
+  height: 8px;
+  background: #00ff99;
+  border-radius: 50%;
+  animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 0.2; }
+  50% { opacity: 1; }
+}
+
+/* ---------- RESPONSIVE HERO FIX ---------- */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .hero {
+    flex-direction: column;
+    text-align: center;
+    padding: 60px 5% 80px;
+    gap: 50px;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-left h1 {
+    font-size: 3rem;
+    line-height: 1.25;
+  }
+
+  .hero-left p {
+    font-size: 1rem;
+    color: #d4defa;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .stats {
+    justify-content: center;
+    gap: 1.8rem;
+  }
+
+  .mic-wrapper {
+    width: 360px;
+    height: 200px;
+  }
+
+  .mic-card {
+    width: 340px;
+    height: 180px;
+  }
+}
+
+/* Smartphones */
+@media (max-width: 768px) {
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 5%;
+    gap: 40px;
+    text-align: left;
+  }
+
+  .hero-left h1 {
+    font-size: 3rem;
+    line-height: 1.3;
+  }
+
+  .hero-left p {
+    font-size: 0.95rem;
+  }
+
+  .buttons {
+    justify-content: center;
+  }
+
+  .buttons a {
+    font-size: 0.9rem;
+    padding: 12px 26px;
+  }
+
+  .stats {
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .mic-wrapper {
+    width: 300px;
+    height: 160px;
+  }
+
+  .mic-card {
+    width: 280px;
+    height: 150px;
+  }
+
+  .mic-icon img {
+    width: 55px;
+    height: 55px;
+  }
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+  .integration-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+  }
+
+  /* Video section */
+  .video-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .video-thumbnail img {
+    width: 100%;
+    margin-top: 25px;
+  }
+
+  .cta-section h2 {
+    font-size: 2rem;
+  }
+
+  .cta-section p {
+    font-size: 0.95rem;
+  }
+
+  .mic-wrapper::before {
+  width: 150px !important;
+}
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .hero {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: left;
+    padding: 55px 6%;
+    gap: 30px;
+  }
+
+  .hero-left {
+    max-width: 100%;
+  }
+
+  .hero-left h1 {
+    font-size: 3rem;
+    line-height: 1.25;
+  }
+
+  .hero-left p {
+    font-size: 0.9rem;
+    margin-top: 10px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .buttons a {
+    font-size: 0.85rem;
+    padding: 10px 22px;
+    width: 95%;
+    text-align: center;
+  }
+
+  .stats {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  .stat-item strong {
+    font-size: 1.1rem;
+  }
+
+  .mic-wrapper {
+    margin-top: 20px;
+    width: 270px;
+    height: 140px;
+  }
+
+   .mic-wrapper::before {
+  width: 150px !important;
+}
+
+  .mic-card {
+    width: 260px;
+    height: 130px;
+  }
+
+  .mic-icon img {
+    width: 50px;
+    height: 50px;
+  }
+
+  .integration, .testimonials, .video-card, .cta-section {
+    padding: 50px 6%;
+  }
+
+  .testimonial-grid, .integration-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+ 
+    /* ---------- FEATURES SECTION ---------- */
+.features {
+  background-color: #f9fbfd;
+  color: #000;
+  text-align: center;
+  padding: 70px 8%;
+}
+
+.features h2 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+.features p {
+  color: #555;
+  margin-bottom: 40px;
+}
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.feature-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 25px;
+  text-align: left;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: 0.3s;
+}
+.feature-card h4 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #111;
+  margin-bottom: 10px;
+  line-height: 1.4; 
+  letter-spacing: 0.2px;
+}
+.feature-card p {
+  color: #555;
+  font-size: 0.93rem;
+  line-height: 1.75; 
+  letter-spacing: 0.15px;
+  word-spacing: 1px;
+  margin-top: 4px;
+}
+.feature-card:hover { transform: translateY(-5px); }
+.feature-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.blue { background: #007bff; }
+.pink { background: #e83e8c; }
+.orange { background: #fd7e14; }
+.green { background: #28a745; }
+.red { background: #dc3545; }
+
+/* ---------- BUSINESS SECTION ---------- */
+.business {
+  background: #fff;
+  text-align: center;
+  padding: 70px 8%;
+}
+
+.business h2 {
+  font-size: 2.5rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: #111;
+}
+
+
+.business p {
+  color: #555;
+  margin-bottom: 40px;
+}
+
+.business-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.business-card {
+  background: linear-gradient(135deg, #0b1e63, #081847);
+  color: #fff;
+  border-radius: 14px;
+  padding: 30px;
+  text-align: left;
+  transition: 0.3s;
+}
+
+.business-card:hover { transform: translateY(-5px); }
+
+.business-icon img {
+  width: 32px;
+  height: 32px;
+  margin-bottom: 12px;
+}
+.business-card p {
+  color: #ffffff; 
+  line-height: 1.6;
+}
+.learn-more {
+  display: inline-block;
+  color: #4ab0ff;
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-top: 16px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.learn-more:hover {
+  color: #70c0ff;
+  text-decoration: underline;
+}
+
+
+
+/* ---------- RESPONSIVE FOR FEATURES & BUSINESS ---------- */
+@media (max-width: 992px) {
+  .feature-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+
+  .business-grid {
+    grid-template-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .features, .business {
+    padding: 60px 6%;
+  }
+}
+
+@media (max-width: 576px) {
+  .feature-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .business-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .feature-card, .business-card {
+    padding: 22px;
+  }
+
+  .features, .business {
+    padding: 50px 6%;
+  }
+
+  .features h2, .business h2 {
+    font-size: 1.7rem;
+  }
+}
+
+
+    /* ---------- INTEGRATION SECTION ---------- */
+    .integration {
+      background: radial-gradient(circle at 20% 20%, #0e1a50, #050c28 70%);
+      color: #fff;
+      text-align: center;
+      padding: 60px 8%;
+    }
+
+    .integration h2 {
+       font-size: 2.5rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: #fff;
+}
+
+    .integration p {
+      color: #c7d2f0;
+      margin-bottom: 40px;
+      font-size: 1rem;
+    }
+
+    .integration-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 1.2rem;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .integration-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      transition: 0.3s;
+    }
+
+    .integration-card:hover {
+      background: rgba(255, 255, 255, 0.1);
+      transform: translateY(-5px);
+    }
+
+    .integration-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      margin: 0 auto 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 1.4rem;
+    }
+
+
+    .salesforce { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+    .hubspot { background: linear-gradient(135deg, #f97316, #fb923c); }
+    .slack { background: linear-gradient(135deg, #9333ea, #a855f7); }
+    .zendesk { background: linear-gradient(135deg, #10b981, #34d399); }
+    .tableau { background: linear-gradient(135deg, #0ea5e9, #38bdf8); }
+    .google { background: linear-gradient(135deg, #ef4444, #f87171); }
+
+    .integration-card span {
+      font-size: 0.9rem;
+      color: #e0e6ff;
+    }
+
+    .integration a {
+      color: #4ab0ff;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+     /* ---------- TESTIMONIALS ---------- */
+  .testimonials {
+    background: #f9fbfd;
+    color: #000;
+    text-align: center;
+    padding: 60px 8%;
+  }
+
+  .testimonials h2 {
+     font-size: 2.5rem;
+  font-weight: 400;
+  margin-bottom: 10px;
+  color: #111;
+}
+  .testimonials p {
+    color: #555;
+    margin-bottom: 40px;
+  }
+
+  .testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .testimonial-card {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: left;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    transition: 0.3s;
+  }
+
+  .testimonial-card:hover { transform: translateY(-5px); }
+
+  .quote {
+    font-size: 1.6rem;
+    color: #2563eb;
+    margin-bottom: 2px;
+  }
+  .stars {
+  color: #facc15;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+  .testimonial-card p {
+    color: #333;
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+
+ .testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-top: 1px solid #e5e8f0; 
+  padding-top: 15px;
+  margin-top: 15px;
+}
+
+.testimonial-author img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.author-info strong {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #000;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.author-info span {
+  display: block;
+  font-size: 0.85rem;
+  color: #5a6470;
+  line-height: 1.4;
+}
+
+  /* ---------- VIDEO SECTION ---------- */
+ .video-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #fff;
+  padding: 75px 8%; 
+}
+
+.video-content {
+  background: #060d2b;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 50px 60px;
+  width: 100%;
+  max-width: 1250px; 
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  gap: 50px;
+}
+
+.video-text {
+  max-width: 460px;
+}
+
+.video-text h3 {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #fff;
+  margin-bottom: 15px;
+}
+
+.video-text p {
+  color: #c7d2f0;
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 25px;
+}
+
+.video-text a {
+  background: linear-gradient(90deg, #1e5bff, #42b7ff);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  padding: 12px 26px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(66, 183, 255, 0.4);
+  transition: 0.3s;
+}
+
+.video-text a:hover {
+  opacity: 0.9;
+}
+
+.video-thumbnail {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.video-thumbnail img {
+  width: 420px;
+  border-radius: 12px;
+  display: block;
+}
+
+
+  /* ---------- RESPONSIVE (same as above sections) ---------- */
+  @media (max-width: 992px) {
+    .testimonial-grid { grid-template-columns: repeat(2, 1fr); }
+     .video-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px;
+  }
+  .video-text {
+    max-width: 100%;
+  }
+  .video-thumbnail img {
+    width: 100%;
+    margin-top: 25px;
+  }
+  }
+
+  @media (max-width: 576px) {
+    .testimonial-grid { grid-template-columns: 1fr; }
+    .testimonials, .video-section { padding: 40px 6%; }
+    .testimonials h2, .video-text h3 { font-size: 1.7rem; }
+    .video-thumbnail img { width: 100%; }
+  }
+  /* ---------- CTA SECTION ---------- */
+.cta-section {
+  background: linear-gradient(135deg, #1e5bff, #00b8a9);
+  color: #fff;
+  text-align: center;
+  padding: 100px 8%;
+}
+
+.cta-section h2 {
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 20px;
+}
+
+.cta-section p {
+  color: #e3ecff;
+  font-size: 1.05rem;
+  margin-bottom: 35px;
+  line-height: 1.7;
+}
+
+.cta-points {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  color: #d9e7ff;
+  font-size: 0.95rem;
+  margin-bottom: 40px;
+}
+
+.cta-points span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cta-points img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(100%) contrast(100%);
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.cta-buttons a {
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 30px;
+  padding: 14px 34px;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.cta-buttons .btn-primary {
+  background: #fff;
+  color: #1e5bff;
+  box-shadow: 0 5px 20px rgba(255, 255, 255, 0.25);
+}
+
+.cta-buttons .btn-outline {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.cta-buttons a:hover {
+  opacity: 0.9;
+}
+
+/* ---------- FOOTER ---------- */
+.footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: #0a1128;
+  color: #cfd8f3;
+  padding: 60px 8% 30px;
+}
+.footer-content {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr 1fr 1fr; 
+  gap: 3.5rem; 
+}
+
+.footer-column:not(.brand) {
+  margin-left: 10px; 
+}
+
+.footer-column h4 {
+  color: #fff;
+  font-size: 1rem;
+  margin-bottom: 12px;
+}
+
+.footer-column ul {
+  list-style: none;
+}
+.footer-column.brand p {
+  color: #cfd8f3;
+  font-size: 0.93rem;
+  line-height: 1.75; 
+  margin-top: 6px;
+  margin-bottom: 25px; 
+  max-width: 280px; 
+  letter-spacing: 0.2px;
+  word-spacing: 1px;
+}
+
+.footer-column ul li {
+  margin-bottom: 8px;
+}
+
+.footer-column ul li a {
+  color: #cfd8f3;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: 0.2s;
+}
+
+.footer-column ul li a:hover {
+  color: #4ab0ff;
+}
+
+.footer-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px; 
+}
+
+.footer-logo h3 {
+  font-size: 1.2rem;
+  color: #fff;
+}
+
+.logo-icon {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1e5bff, #00c4a2);
+}
+
+.logo-icon img {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.social-icons {
+  display: flex;
+  gap: 12px;
+  margin-top: 2px; 
+}
+.social-icons a {
+  color: #fff;
+  font-size: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px;
+  border-radius: 6px;
+  transition: 0.3s;
+  margin-bottom: 5px;
+}
+
+.social-icons a:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 20px;
+  font-size: 0.85rem;
+  color: #9aa9d7;
+}
+@media (max-width: 768px) {
+  .cta-section {
+    padding: 70px 6%;
+  }
+  .cta-section h2 {
+    font-size: 2rem;
+  }
+  .cta-points {
+    gap: 1rem;
+    flex-direction: column;
+  }
+  .footer {
+    padding: 60px 6% 25px;
+    /* text-align: center; */
+  }
+
+  .footer-content {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .footer-column {
+    margin-bottom: 20px;
+  }
+
+  .footer-logo {
+    /* justify-content: center; */
+    margin-bottom: 10px;
+  }
+
+  .footer-column.brand p {
+    max-width: 300px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+
+  .social-icons {
+    /* justify-content: center; */
+    margin-top: 15px;
+  }
+
+  .footer-column h4 {
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  .footer-column ul li a {
+    font-size: 0.9rem;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    gap: 6px;
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 20px;
+    margin-top: 10px;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #a6b1d5;
+  }
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <div class="tag">✨ Next-Gen Voice Intelligence</div>
+      <h1>Transform<br>Conversations<br>into Results</h1>
+      <p>Automate calls, enhance productivity, and deliver intelligent interactions with our AI-powered voice agent platform.</p>
+
+      <div class="buttons">
+        <a href="#" class="btn-primary">Get Started Free ⚡</a>
+        <a href="#" class="btn-outline">Request Demo</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item"><strong>500+</strong><span>Active Clients</span></div>
+        <div class="stat-item"><strong>10M+</strong><span>Calls Automated</span></div>
+        <div class="stat-item"><strong>99.9%</strong><span>Uptime</span></div>
+      </div>
+    </div>
+
+   <div class="hero-right">
+  <div class="mic-wrapper">
+    <div class="mic-card">
+      <div class="mic-icon"><img src="Mic.png" alt="Mic" /></div>
+      <div class="mic-dots"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</div>
+
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <h2>Powerful Features for Modern Teams</h2>
+    <p>Everything you need to revolutionize your voice communications in one intelligent platform.</p>
+
+    <div class="feature-grid">
+      <div class="feature-card"><div class="feature-icon blue">🌍</div><h4>Multilingual Support</h4><p>Communicate seamlessly in over 50 languages with natural accent detection.</p></div>
+      <div class="feature-card"><div class="feature-icon pink">🔗</div><h4>CRM Integration</h4><p>Native integrations with Salesforce, HubSpot, and popular CRM platforms.</p></div>
+      <div class="feature-card"><div class="feature-icon orange">⚡</div><h4>Real-Time Assistance</h4><p>AI-powered live transcription and intelligent response suggestions.</p></div>
+      <div class="feature-card"><div class="feature-icon green"><img src="brain.png"/></div><h4>Predictive Insights</h4><p>Machine learning algorithms analyze metrics to predict customer needs.</p></div>
+      <div class="feature-card"><div class="feature-icon red">🔒</div><h4>Enterprise Security</h4><p>SOC 2 compliant with end-to-end encryption and data privacy protection.</p></div>
+    </div>
+  </section>
+
+  <!-- BUSINESS -->
+  <section class="business">
+    <h2>Built for Every Business Need</h2>
+    <p>From sales to support, our AI voice agent adapts to your unique workflows and business requirements.</p>
+
+    <div class="business-grid">
+      <div class="business-card">
+        <div class="business-icon"><img src="phone.png" ></div>
+        <h3>Sales Outreach</h3>
+        <p>Automate prospecting calls, qualify leads, and schedule meetings with intelligent voice communication.</p>
+        <a href="#" class="learn-more">Learn more →</a>
+
+      </div>
+      <div class="business-card">
+        <div class="business-icon"><img src="headphones.png" ></div>
+        <h3>Customer Support</h3>
+        <p>Handle inquiries 24/7 and provide instant resolutions with human-like voice assistance.</p>
+        <a href="#" class="learn-more">Learn more →</a>
+
+      </div>
+      <div class="business-card">
+        <div class="business-icon"><img src="trip.png" ></div>
+        <h3>Field Operations</h3>
+        <p>Enable field teams with voice-enabled updates and real-time communication.</p>
+        <a href="#" class="learn-more">Learn more →</a>
+
+      </div>
+      <div class="business-card">
+        <div class="business-icon"><img src="operation.png" ></div>
+        <h3>Technical Support</h3>
+        <p>Guide users with step-by-step troubleshooting and AI-assisted diagnostics.</p>
+        <a href="#" class="learn-more">Learn more →</a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTEGRATION -->
+  <section class="integration">
+    <h2>Seamless Integration with Your Stack</h2>
+    <p>Connect with the tools you already use. Our platform integrates natively with leading CRMs, communication tools, and analytics platforms.</p>
+
+    <div class="integration-grid">
+      <div class="integration-card"><div class="integration-icon salesforce"><img src="salesforce.png" ></div><span>Salesforce</span></div>
+      <div class="integration-card"><div class="integration-icon hubspot"><img src="HubSpot.png" ></div><span>HubSpot</span></div>
+      <div class="integration-card"><div class="integration-icon slack"><img src="slack.png" ></div><span>Slack</span></div>
+      <div class="integration-card"><div class="integration-icon zendesk"><img src="zendesk.png" ></div><span>Zendesk</span></div>
+      <div class="integration-card"><div class="integration-icon tableau"><img src="tableau.png" ></div><span>Tableau</span></div>
+      <div class="integration-card"><div class="integration-icon google"><img src="google.png" ></div><span>Google Workspace</span></div>
+    </div>
+
+    <p>Plus integrations with 100+ other platforms via API</p>
+    <a href="#">View all integrations →</a>
+  </section>
+
+  <section class="testimonials">
+  <h2>Trusted by Industry Leaders</h2>
+  <p>Join hundreds of companies transforming their voice communications with our AI platform.</p>
+
+  <div class="testimonial-grid">
+    <div class="testimonial-card">
+      <div class="quote"><img src="quote.png" /></div>
+      <div class="stars">★★★★★</div>
+      <p>"This AI voice agent has revolutionized our sales team's productivity. We've seen a 300% increase in qualified leads and our reps can focus on high-value conversations."</p>
+      <div class="testimonial-author">
+        <img src="pic.png" alt="">
+        <div class="author-info">
+          <strong>Sarah Johnson</strong>
+          <span>VP of Sales</span>
+            <span>TechCorp Solutions</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote"><img src="quote.png"/></div>
+      <div class="stars">★★★★★</div>
+      <p>"The multilingual support is phenomenal. We're now serving customers globally with natural, contextual conversations in their native language."</p>
+      <div class="testimonial-author">
+        <img src="pic.png" alt="">
+        <div class="author-info">
+          <strong>Michael Chen</strong>
+          <span>Customer Success Director</span>
+            <span>Global Enterprises</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="testimonial-card">
+      <div class="quote"><img src="quote.png"/></div>
+      <div class="stars">★★★★★</div>
+      <p>"Implementation was seamless with our existing CRM. The real-time insights have transformed how we understand and respond to customer needs."</p>
+      <div class="testimonial-author">
+        <img src="pic.png" alt="">
+        <div class="author-info">
+          <strong>Emily Rodriguez</strong>
+          <span>Head of Operations</span>
+            <span>Innovation Labs</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEO SECTION -->
+<section class="video-card">
+  <div class="video-content">
+    <div class="video-text">
+      <h3>See It in Action</h3>
+      <p>
+        Watch how leading companies are using our AI voice agent to transform
+        their customer interactions and drive measurable results.
+      </p>
+      <a href="#">
+        Watch Demo Video
+        <img src="Pause.png" alt="Play Icon" />
+      </a>
+    </div>
+
+    <div class="video-thumbnail">
+      <img src="Container.png" alt="Demo Video" />
+    </div>
+  </div>
+</section>
+
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+  <h2>
+    Ready to Transform<br />
+    Your Voice Communications?
+  </h2>
+  <p>
+    Join thousands of businesses using AI to automate calls, enhance productivity,<br />
+    and deliver exceptional customer experiences.
+  </p>
+
+  <div class="cta-points">
+    <span><img src="tick.png" alt="tick" /> Free 14-day trial</span>
+    <span><img src="tick.png" alt="tick" /> No credit card required</span>
+    <span><img src="tick.png" alt="tick" /> Setup in minutes</span>
+  </div>
+
+  <div class="cta-buttons">
+    <a href="#" class="btn-primary">Start Free Trial →</a>
+    <a href="#" class="btn-outline">Schedule a Demo</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-content">
+    <div class="footer-column brand">
+      <div class="footer-logo">
+        <div class="logo-icon"><img src="Mic.png"/></div>
+        <h3>VoxAI</h3>
+      </div>
+      <p>Next-generation AI voice agent platform for modern businesses. Transform conversations into results.</p>
+      <div class="social-icons">
+        <a href="#"><img src="twitter.png"/></a>
+        <a href="#"><img src="linked.png"/></a>
+        <a href="#"><img src="git.png"/></a>
+        <a href="#"><img src="youtube.png"/></a>
+      </div>
+    </div>
+
+    <div class="footer-column">
+      <h4>Product</h4>
+      <ul>
+        <li><a href="#">Features</a></li>
+        <li><a href="#">Pricing</a></li>
+        <li><a href="#">Integrations</a></li>
+        <li><a href="#">API Docs</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press Kit</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">Documentation</a></li>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Community</a></li>
+        <li><a href="#">Contact Sales</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-column">
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Security</a></li>
+        <li><a href="#">Compliance</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 VoiceAI. All rights reserved.</p>
+    <p>Built with ❤️ for modern businesses</p>
+  </div>
+</footer>
+</body>
+</html>
